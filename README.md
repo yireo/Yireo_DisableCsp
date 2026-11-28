@@ -14,7 +14,7 @@
 
 **For shops that don't need CSP to be enabled, this module offers a quick solution. Just install and enable the module and you're done.**
 
-Technically, it replaces the default implementation of `Magento\Csp\Api\CspRendererInterface` with a dummy. Next, it disables the Subresource Integrity (SRI) features of the `Magento_Csp` module: The DI plugins that generate, store and apply integrity hashes, plus the `sri.js` script and the `window.sriHashes` block on the checkout, the multishipping checkout and the admin order creation page.
+Technically, it replaces the default implementation of `Magento\Csp\Api\CspRendererInterface` with a dummy. Next, it disables the Subresource Integrity (SRI) features of the `Magento_Csp` module: The DI plugins that generate, store and apply integrity hashes (including the Magento 2.4.9 plugins that add `integrity` attributes to merged scripts and position the SRI hashes in the head), the `integrity` post-processor of `bin/magento setup:static-content:deploy`, plus the `sri.js` script and the `window.sriHashes` block on the checkout, the multishipping checkout and the admin order creation page.
 
 ### Security considerations
 Before using this module, be aware of what you are giving up:

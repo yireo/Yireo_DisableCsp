@@ -22,4 +22,21 @@
     <type name="Magento\Framework\View\Asset\MergeStrategy\FileExists">
         <plugin name="addResourceIntegrityAfterMergeFile" type="Magento\Csp\Plugin\GenerateMergedAssetIntegrity" disabled="1" />
     </type>
+
+    <type name="Magento\Framework\View\Page\Config\Renderer">
+        <plugin name="addIntegrityToAssetHtml" disabled="1" />
+        <plugin name="prependSriHashesToHeadAssets" disabled="1" />
+    </type>
+
+    <type name="Magento\RequireJs\Block\Html\Head\Config">
+        <plugin name="repositionSriBeforeRequireJsConfig" disabled="1" />
+    </type>
+
+    <type name="Magento\Deploy\Package\Package">
+        <arguments>
+            <argument name="postProcessors" xsi:type="array">
+                <item name="integrity" xsi:type="object">Yireo\DisableCsp\Deploy\Package\Processor\PostProcessor\NoopIntegrity</item>
+            </argument>
+        </arguments>
+    </type>
 </config>
